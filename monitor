@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js"></script>
+
+<script>
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+// ESCUCHAR CAMBIOS EN TIEMPO REAL
+function escuchar(nombre){
+    onValue(ref(db, nombre), (snapshot)=>{
+        let data = snapshot.val();
+        aplicar(nombre, data);
+    });
+}
+
+// TODAS
+[
+"Anguila10am","Anguila1pm","Anguila6pm","Anguila9pm",
+"FloridaDia","FloridaNoche",
+"GanaMas","KingDia","KingNoche",
+"Leidsa","LoteDom","Loteka","Nacional",
+"NewYorkDia","NewYorkNoche",
+"PrimeraDia","PrimeraNoche",
+"Real",
+"SuerteDia","SuerteNoche"
+].forEach(escuchar);
+</script>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Loterías Pro</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: radial-gradient(circle, #0f2027, #000);
+    color: white;
+}
+
+/* GRID NUEVO */
+.container {
+    display: grid;
+    grid-template-columns: 33% 34% 33%;
+    height: 100vh;
+}
+
+/* COLUMNAS */
+.left, .center, .right {
+    padding: 10px;
+}
+
+/* TARJETAS */
+.lottery {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1f1f1f;
+    margin: 6px 0;
+    padding: 8px;
+    border-radius: 10px;
+}
+
+/* LOGO */
+.lottery img {
+    width: 40px;
+    height: 40px;
+    background: white;
+    padding: 5px;
+    border-radius: 8px;
+    margin-right: 8px;
+}
+
+/* INFO */
+.lottery-info {
+    display: flex;
+    align-items: center;
+}
+
+.name {
+    font-size: 16px;
+}
+
+/* NUMEROS */
+.lottery span {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ESTADOS */
+.fresh { color: #00ff00; }
+.today { color: #00ffcc; }
+.old { color: #777; position: relative; }
+
+.old::after {
+    content: "";
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    background: #555;
+    border-radius: 50%;
+}
+
+/* BOLAS */
+.ball {
+    background: white;
+    color: black;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+
+/* RELOJ */
+.clock {
+.header-title {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+
+    font-size: 60px;
+    font-weight: 900;
+    color: #00ffcc;
+
+    letter-spacing: 6px;
+    text-shadow: 0 0 20px #00ffcc, 0 0 40px #00ffaa;
+}
+ 	   position: absolute;
+	    top: 10px;
+	    right: 20px;
+	    color: red;
+	}
+</style>
+</head>
+
+<body>
+
+<div class="header-title">TU BANCA PREMIUM</div>
+
+<div class="clock" id="clock"></div>
+
+<div class="container">
+
+<!-- IZQUIERDA -->
+<div class="left">
+
+<div class="lottery"><div class="lottery-info"><img src="logo/Nacional.png"><span class="name">Nacional</span></div><span id="Nacional"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/Leidsa.png"><span class="name">Leidsa</span></div><span id="Leidsa"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/Loteka.png"><span class="name">Loteka</span></div><span id="Loteka"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/Real.png"><span class="name">Real</span></div><span id="Real"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/LoteDom.png"><span class="name">LoteDom</span></div><span id="LoteDom"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/GanaMas.png"><span class="name">GanaMas</span></div><span id="GanaMas"></span></div>
+
+<!-- PANEL ABAJO -->
+<div style="text-align:center; margin-top:10px;">
+<div style="color:#00ffcc; margin-bottom:8px;">RESULTADOS EN VIVO</div>
+
+<div style="display:flex; justify-content:center; gap:10px;">
+<div class="ball" id="b1">--</div>
+<div class="ball" id="b2">--</div>
+<div class="ball" id="b3">--</div>
+</div>
+</div>
+
+</div>
+
+<!-- CENTRO -->
+<div class="center">
+
+<div class="lottery"><div class="lottery-info"><img src="logo/Anguila10am.png"><span class="name">Anguila 10am</span></div><span id="Anguila10am"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/Anguila1pm.png"><span class="name">Anguila 1pm</span></div><span id="Anguila1pm"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/Anguila6pm.png"><span class="name">Anguila 6pm</span></div><span id="Anguila6pm"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/Anguila9pm.png"><span class="name">Anguila 9pm</span></div><span id="Anguila9pm"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/FloridaDia.png"><span class="name">Florida Día</span></div><span id="FloridaDia"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/FloridaNoche.png"><span class="name">Florida Noche</span></div><span id="FloridaNoche"></span></div>
+
+</div>
+
+<!-- DERECHA -->
+<div class="right">
+
+<div class="lottery"><div class="lottery-info"><img src="logo/NewYorkDia.png"><span class="name">New York Día</span></div><span id="NewYorkDia"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/NewYorkNoche.png"><span class="name">New York Noche</span></div><span id="NewYorkNoche"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/PrimeraDia.png"><span class="name">Primera Día</span></div><span id="PrimeraDia"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/PrimeraNoche.png"><span class="name">Primera Noche</span></div><span id="PrimeraNoche"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/SuerteDia.png"><span class="name">Suerte Día</span></div><span id="SuerteDia"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/SuerteNoche.png"><span class="name">Suerte Noche</span></div><span id="SuerteNoche"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/KingDia.png"><span class="name">King Día</span></div><span id="KingDia"></span></div>
+
+<div class="lottery"><div class="lottery-info"><img src="logo/KingNoche.png"><span class="name">King Noche</span></div><span id="KingNoche"></span></div>
+
+</div>
+
+</div>
+
+<script>
+
+// GET
+function get(nombre){
+return JSON.parse(localStorage.getItem(nombre)||'{}');
+}
+
+// APLICAR
+function aplicar(id,data){
+let el=document.getElementById(id);
+
+if(!data.numeros){
+el.innerText="-- -- --";
+el.classList.remove("fresh","today","old");
+return;
+}
+
+el.innerText=data.numeros.join(" ");
+
+let diff=(Date.now()-(data.time||0))/1000;
+
+el.classList.remove("fresh","today","old");
+
+if(diff<60) el.classList.add("fresh");
+else if(diff<86400) el.classList.add("today");
+else el.classList.add("old");
+}
+
+// CARGAR
+function cargar(){
+
+let lista=[
+"Anguila10am","Anguila1pm","Anguila6pm","Anguila9pm",
+"FloridaDia","FloridaNoche",
+"GanaMas","KingDia","KingNoche",
+"Leidsa","LoteDom","Loteka","Nacional",
+"NewYorkDia","NewYorkNoche",
+"PrimeraDia","PrimeraNoche",
+"Real",
+"SuerteDia","SuerteNoche"
+];
+
+lista.forEach(x=>aplicar(x,get(x)));
+
+let n=get("Nacional");
+
+if(n.numeros){
+b1.innerText=n.numeros[0];
+b2.innerText=n.numeros[1];
+b3.innerText=n.numeros[2];
+}
+}
+
+setInterval(cargar,2000);
+cargar();
+
+// RELOJ
+setInterval(()=>{
+clock.innerText=new Date().toLocaleTimeString();
+},1000);
+
+</script>
+
+</body>
+</html>
